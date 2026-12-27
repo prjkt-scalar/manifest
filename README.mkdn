@@ -1,36 +1,88 @@
-LineageOS
-===========
+<p align="center">
+  <img src="assets/scalar.jpg" alt="Scalar" width="100%">
+</p>
+
+Scalar is an Android 17 ROM based on LineageOS 24, with light customization on top.
 
 Getting started
 ---------------
 
-To get started with Android/LineageOS, you'll need to get familiar with [Source Control Tools](https://source.android.com/setup/develop).
+If you are new to building Android, read about the [Source Control Tools](https://source.android.com/setup/develop) first.
 
-To initialize your local repository using the LineageOS trees, use a command like this:
+Initialize the source tree:
 ```
-repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
+repo init -u https://github.com/prjkt-scalar/manifest -b 17 --git-lfs
 ```
-Then to sync up:
+Then sync:
 ```
 repo sync
 ```
-Please see the [LineageOS Wiki](https://wiki.lineageos.org/) for building instructions, by device.
 
+Bringing up a device
+--------------------
 
-Submitting patches
-------------------
-Patches are always welcome! Please submit your patches via LineageOS Gerrit!
+Put your device, vendor and kernel trees in place, then rename the product makefile to
+`scalar_<codename>.mk` and set the new name in it and in `AndroidProducts.mk`:
+```
+PRODUCT_NAME := scalar_<codename>
+```
+```
+PRODUCT_MAKEFILES := \
+    $(LOCAL_DIR)/scalar_<codename>.mk
+```
+Optionally, add your name for the Android version page:
+```
+SCALAR_MAINTAINER := <name>
+```
 
-Simply follow our guide on [how to submit patches](https://wiki.lineageos.org/submitting-patch-howto.html).
+Devices in [official_devices](https://github.com/prjkt-scalar/official_devices) can build as official
+once [signing](#signing) is set up. Their Updater finds new builds there on its own:
+```
+SCALAR_BUILD_TYPE := OFFICIAL
+```
 
-To view the status of your and others' patches, visit [LineageOS Gerrit Code Review](https://review.lineageos.org/).
+Build:
+```
+source build/envsetup.sh
+brunch <codename>
+```
+The zip is `out/target/product/<codename>/Scalar-<version>.zip`. Unofficial builds have no Updater.
 
+Signing
+-------
 
-Buildbot
---------
+Builds are signed with the public test keys by default, so anyone could sign an update for them.
+[Make your own keys](https://wiki.lineageos.org/signing_builds) in `vendor/scalar-priv/keys`, keep
+them private, and set them in `vendor/scalar-priv/keys/keys.mk`:
+```
+PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/scalar-priv/keys/releasekey
+```
+Keep the same keys for every build, or users cannot update without a clean install.
 
-All supported devices are built weekly and periodically as changes are committed to ensure the source trees remain buildable.
+Contributing
+------------
 
-You can view the current build statuses at [LineageOS Buildkite](https://buildkite.com/lineageos).
+Send pull requests to the relevant repository in [prjkt-scalar](https://github.com/prjkt-scalar).
+Changes that belong in LineageOS should go to [LineageOS Gerrit](https://review.lineageos.org/) instead.
 
-Builds produced weekly by the buildbot can be downloaded from [LineageOS downloads](https://download.lineageos.org/).
+Credits
+-------
+
+Scalar is built on [LineageOS](https://github.com/LineageOS) and [AOSP](https://source.android.com/),
+with changes picked from:
+
+- [AxionAOSP](https://github.com/AxionAOSP)
+- [CalyxOS](https://calyxos.org/)
+- [crDroid](https://github.com/crdroidandroid)
+- [Evolution X](https://github.com/Evolution-X)
+- [GrapheneOS](https://github.com/GrapheneOS)
+- [Halcyon Project](https://github.com/halcyonproject)
+- [Lunaris AOSP](https://github.com/Lunaris-AOSP)
+- [Paranoid Android](https://github.com/AOSPA)
+- [PixelOS](https://github.com/PixelOS-AOSP)
+- [Project 404](https://github.com/P-404)
+- [ProtonAOSP](https://github.com/ProtonAOSP)
+- [YAAP](https://github.com/yaap)
+- [ZeroOne](https://github.com/ZeroOne-OS)
+
+The commits keep their original authors.
