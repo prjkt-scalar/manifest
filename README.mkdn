@@ -1,36 +1,90 @@
-LineageOS
-===========
+<p align="center">
+  <img src="assets/scalar.jpg" alt="Scalar Arundaya, Android 17 QPR2" width="100%">
+</p>
+
+Scalar is an Android 17 ROM based on LineageOS 24, with light customization on top.
 
 Getting started
 ---------------
 
-To get started with Android/LineageOS, you'll need to get familiar with [Source Control Tools](https://source.android.com/setup/develop).
+If you are new to building Android, read about the [Source Control Tools](https://source.android.com/setup/develop) first.
 
-To initialize your local repository using the LineageOS trees, use a command like this:
+Initialize the source tree:
 ```
-repo init -u https://github.com/LineageOS/android.git -b lineage-24.2 --git-lfs
+repo init -u https://github.com/prjkt-scalar/manifest -b 17-qpr2 --git-lfs
 ```
-Then to sync up:
+Then sync:
 ```
 repo sync
 ```
-Please see the [LineageOS Wiki](https://wiki.lineageos.org/) for building instructions, by device.
 
+Bringing up a device
+--------------------
 
-Submitting patches
-------------------
-Patches are always welcome! Please submit your patches via LineageOS Gerrit!
+Put your device, vendor and kernel trees in place, then rename the product makefile to
+`scalar_<codename>.mk` and set the new name in it and in `AndroidProducts.mk`:
+```
+PRODUCT_NAME := scalar_<codename>
+```
+```
+PRODUCT_MAKEFILES := \
+    $(LOCAL_DIR)/scalar_<codename>.mk
+```
+Optionally, add your name for the Android version page:
+```
+SCALAR_MAINTAINER := <name>
+```
+And the processor name for About phone, in the `product.prop` of your device tree:
+```
+ro.scalar.processor=Snapdragon 8 Gen 2
+```
+```
+TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
+```
+The first line goes in `product.prop`, the second in `BoardConfig.mk`. Without it, About phone shows
+`ro.soc.manufacturer` and `ro.soc.model`.
 
-Simply follow our guide on [how to submit patches](https://wiki.lineageos.org/submitting-patch-howto.html).
+Devices in [official_devices](https://github.com/prjkt-scalar/official_devices) can build as official
+with their own keys in `vendor/scalar-priv/keys`. Their Updater finds new builds there on its own:
+```
+SCALAR_BUILD_TYPE := OFFICIAL
+```
 
-To view the status of your and others' patches, visit [LineageOS Gerrit Code Review](https://review.lineageos.org/).
+Build:
+```
+source build/envsetup.sh
+scalar <codename>
+mka scalar
+```
+The zip is `out/target/product/<codename>/Scalar-<version>.zip`. Unofficial builds have no Updater.
 
+Contributing
+------------
 
-Buildbot
---------
+Send pull requests to the relevant repository in [prjkt-scalar](https://github.com/prjkt-scalar).
+Changes that belong in LineageOS should go to [LineageOS Gerrit](https://review.lineageos.org/) instead.
 
-All supported devices are built weekly and periodically as changes are committed to ensure the source trees remain buildable.
+Credits
+-------
 
-You can view the current build statuses at [LineageOS Buildkite](https://buildkite.com/lineageos).
+Scalar is built on [LineageOS](https://github.com/LineageOS) and [AOSP](https://source.android.com/),
+with changes picked from:
 
-Builds produced weekly by the buildbot can be downloaded from [LineageOS downloads](https://download.lineageos.org/).
+- [AxionAOSP](https://github.com/AxionAOSP)
+- [CalyxOS](https://calyxos.org/)
+- [crDroid](https://github.com/crdroidandroid)
+- [Evolution X](https://github.com/Evolution-X)
+- [GrapheneOS](https://github.com/GrapheneOS)
+- [Halcyon Project](https://github.com/halcyonproject)
+- [Lunaris AOSP](https://github.com/Lunaris-AOSP)
+- [Paranoid Android](https://github.com/AOSPA)
+- [PixelOS](https://github.com/PixelOS-AOSP)
+- [Project 404](https://github.com/P-404)
+- [ProtonAOSP](https://github.com/ProtonAOSP)
+- [YAAP](https://github.com/yaap)
+- [ZeroOne](https://github.com/ZeroOne-OS)
+
+The commits keep their original authors.
+
+Banner: [Pillars of Creation](https://esahubble.org/images/heic1501a/), NASA, ESA/Hubble and the Hubble Heritage Team,
+cropped, darkened and with text added, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
