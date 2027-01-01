@@ -5,6 +5,10 @@
            fetch="https://github.com/prjkt-scalar"
            revision="refs/heads/17-qpr2" />
 
+  <remote  name="grapheneos-gitlab"
+           fetch="https://gitlab.com/grapheneos"
+           revision="refs/heads/17-qpr2" />
+
   <project path="vendor/official_devices" name="official_devices" remote="scalar" revision="refs/heads/17" />
   <project path="vendor/gms_spoof" name="android_vendor_gms_spoof" remote="scalar" />
   <project path="vendor/scalar" name="android_vendor_scalar" remote="scalar" />
@@ -12,5 +16,11 @@
   <project path="packages/apps/LMOFreeform" name="android_packages_apps_LMOFreeform" remote="scalar" />
   <project path="packages/apps/ParanoidSense" name="android_packages_apps_ParanoidSense" remote="scalar" revision="refs/heads/17" />
   <project path="packages/apps/Settings/Magnitude" name="android_packages_apps_Magnitude" remote="scalar" />
+
+  <project path="external/AppCompatConfig" name="GrapheneOS/platform_external_AppCompatConfig" remote="github" revision="refs/heads/17-qpr2" clone-depth="1" />
+  <project path="external/GmsCompatConfig" name="GrapheneOS/platform_external_GmsCompatConfig" remote="github" revision="refs/heads/17-qpr2" clone-depth="1" />
+  <project path="external/vanadium" name="platform_external_vanadium" remote="grapheneos-gitlab" clone-depth="1" />
+  <project path="packages/apps/AppCompatConfig" name="GrapheneOS/platform_packages_apps_AppCompatConfig" remote="github" revision="refs/heads/17-qpr2" />
+  <project path="packages/apps/GmsCompat" name="GrapheneOS/platform_packages_apps_GmsCompat" remote="github" revision="refs/heads/17-qpr2" />
 
 </manifest>
