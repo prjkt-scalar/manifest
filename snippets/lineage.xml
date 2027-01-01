@@ -6,7 +6,7 @@
   <project path="device/lineage/atv" name="LineageOS/android_device_lineage_atv" revision="lineage-24.0" />
   <project path="device/lineage/car" name="LineageOS/android_device_lineage_car" revision="lineage-24.0" />
   <project path="device/lineage/handheld" name="LineageOS/android_device_lineage_handheld" revision="lineage-24.0" />
-  <project path="device/lineage/sepolicy" name="LineageOS/android_device_lineage_sepolicy" revision="lineage-24.0" />
+  <project path="device/lineage/sepolicy" name="LineageOS/android_device_lineage_sepolicy" revision="refs/changes/36/506336/3" />
   <project path="external/bash" name="LineageOS/android_external_bash" revision="lineage-24.0" />
   <project path="external/chromium-webview/patches" name="LineageOS/android_external_chromium-webview_patches" groups="pdk" revision="main" >
     <linkfile src="os_pickup.bp" dest="external/chromium-webview/Android.bp" />
@@ -22,11 +22,11 @@
   <project path="external/libncurses" name="LineageOS/android_external_libncurses" revision="lineage-24.0" />
   <project path="external/nano" name="LineageOS/android_external_nano" revision="lineage-24.0" />
   <project path="external/ntfs-3g" name="LineageOS/android_external_ntfs-3g" revision="lineage-24.0" />
-  <project path="external/openssh" name="LineageOS/android_external_openssh" groups="pdk" revision="lineage-24.0" />
+  <project path="external/openssh" name="LineageOS/android_external_openssh" groups="pdk" revision="refs/changes/91/524691/1" />
   <project path="external/rsync" name="LineageOS/android_external_rsync" revision="lineage-24.0" />
   <project path="external/unrar" name="LineageOS/android_external_unrar" revision="lineage-24.0" />
   <project path="external/vim" name="LineageOS/android_external_vim" revision="lineage-24.0" />
-  <project path="hardware/lineage/compat" name="LineageOS/android_hardware_lineage_compat" revision="lineage-24.0" />
+  <project path="hardware/lineage/compat" name="LineageOS/android_hardware_lineage_compat" revision="refs/changes/06/524806/1" />
   <project path="hardware/lineage/generic-ims" name="LineageOS/android_hardware_lineage_generic-ims" revision="lineage-24.0" />
   <project path="hardware/lineage/interfaces" name="LineageOS/android_hardware_lineage_interfaces" revision="lineage-24.0" />
   <project path="hardware/lineage/wfd" name="LineageOS/android_hardware_lineage_wfd" />
@@ -50,16 +50,16 @@
   <project path="packages/apps/LineageParts" name="LineageOS/android_packages_apps_LineageParts" revision="lineage-24.0" />
   <project path="packages/apps/Profiles" name="LineageOS/android_packages_apps_Profiles" revision="lineage-24.0" />
   <project path="packages/apps/Recorder" name="android_packages_apps_Recorder" remote="scalar" />
-  <project path="packages/apps/Seedvault" name="LineageOS/android_packages_apps_Seedvault" revision="lineage-24.0" />
+  <project path="packages/apps/Seedvault" name="LineageOS/android_packages_apps_Seedvault" revision="refs/changes/24/520324/1" />
   <project path="packages/apps/SetupWizard" name="android_packages_apps_SetupWizard" remote="scalar" />
   <project path="packages/apps/SimpleDeviceConfig" name="LineageOS/android_packages_apps_SimpleDeviceConfig" revision="lineage-24.0" />
   <project path="packages/apps/SimpleSettingsConfig" name="LineageOS/android_packages_apps_SimpleSettingsConfig" revision="lineage-24.0" />
-  <project path="packages/apps/Twelve" name="LineageOS/android_packages_apps_Twelve" revision="lineage-24.0" />
+  <project path="packages/apps/Twelve" name="LineageOS/android_packages_apps_Twelve" revision="refs/changes/25/516625/3" />
   <project path="packages/apps/Updater" name="android_packages_apps_Updater" remote="scalar" />
   <project path="packages/overlays/Lineage" name="LineageOS/android_packages_overlays_Lineage" revision="lineage-24.0" />
-  <project path="packages/resources/devicesettings" name="LineageOS/android_packages_resources_devicesettings" revision="lineage-24.0" />
+  <project path="packages/resources/devicesettings" name="LineageOS/android_packages_resources_devicesettings" revision="refs/changes/12/520512/1" />
   <project path="prebuilts/extract-tools" name="LineageOS/android_prebuilts_extract-tools" clone-depth="1" revision="lineage-24.0" />
-  <project path="tools/extract-utils" name="LineageOS/android_tools_extract-utils" revision="lineage-24.0" />
+  <project path="tools/extract-utils" name="LineageOS/android_tools_extract-utils" revision="refs/changes/96/522696/3" />
   <project path="vendor/apn" name="LineageOS/android_vendor_apn" revision="main" />
   <project path="vendor/crowdin" name="LineageOS/android_vendor_crowdin" revision="lineage-24.0" />
   <project path="vendor/lineage" name="android_vendor_lineage" remote="scalar" />
